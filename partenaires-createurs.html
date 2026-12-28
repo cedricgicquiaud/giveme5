@@ -147,13 +147,14 @@ header.scrolled{box-shadow:0 8px 30px rgba(35,35,46,.08)}
 
 /* Liste à pastilles ✓ (landing) */
 .check-list{list-style:none;max-width:860px;margin:40px auto 0;text-align:left;
-  display:grid;grid-template-columns:1fr 1fr;gap:6px 44px}
-.check-list li{position:relative;padding:9px 0 9px 36px;color:var(--body);font-size:1.02rem}
+  columns:2;column-gap:44px}
+.check-list li{position:relative;padding:9px 0 9px 36px;color:var(--body);font-size:1.02rem;
+  break-inside:avoid;-webkit-column-break-inside:avoid;page-break-inside:avoid;margin:0 0 6px}
 .check-list li:before{content:"✓";position:absolute;left:0;top:11px;width:23px;height:23px;border-radius:50%;
   background:var(--gold);color:var(--ink);font-size:.78rem;font-weight:900;
   display:flex;align-items:center;justify-content:center}
 .check-list li b{color:var(--ink)}
-.check-list li.plein{grid-column:1/-1}
+.check-list li.plein{column-span:all}
 .fond-sombre .check-list li{color:#c9cdd4}
 .fond-sombre .check-list li b{color:#fff}
 
@@ -223,7 +224,7 @@ footer .fine{font-size:.9rem}
   .logo-icon img{height:48px}
   .wordmark{font-size:1.45rem}
   .header-cta{padding:10px 18px;font-size:.85rem}
-  .check-list{grid-template-columns:1fr}
+  .check-list{columns:1}
 }
 @media(max-width:640px){
   .header-cta{display:none}
